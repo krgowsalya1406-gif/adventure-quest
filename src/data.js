@@ -213,6 +213,7 @@ export const ACHIEVEMENTS = {
   climb: ['Head for Heights', 'Climb a ladder or cliff'],
   craft: ['Handmade', 'Craft an item'],
   angler: ['Gone Fishing', 'Catch 10 fish'],
+  friend: ['Best Friend', 'Adopt the puppy in Willowbrook'],
   rich: ['Full Pockets', 'Hold 500 coins'],
   lvl5: ['Seasoned Adventurer', 'Reach level 5'],
   explorer: ['Cartographer', 'Discover all landmarks'],

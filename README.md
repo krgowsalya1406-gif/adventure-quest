@@ -29,6 +29,8 @@ Needs Node 20.19 or newer.
 **Fishing:** buy a rod (20 coins) from Nila or Old Koa, equip it in the inventory, face water and left click.
 When the bobber dips, left click again.
 
+**Puppy:** press E beside the puppy near the village well to adopt Biscuit. He follows you and barks when a wolf is near.
+
 Walk into a ladder holding W to climb it.
 
 ## What is in the world

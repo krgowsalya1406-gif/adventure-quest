@@ -69,6 +69,7 @@ export class Audio {
   horn() { this.tone(330, 0.4, { type: 'square', vol: 0.12 }); this.tone(415, 0.4, { type: 'square', vol: 0.12 }); }
   howl() { this.tone(300, 1.4, { type: 'triangle', slide: 250, vol: 0.12 }); }
   thunder() { this.burst(180, 2.8, 0.9); this.burst(600, 0.5, 0.4); }
+  bark() { [0, 0.18].forEach((delay) => this.tone(520, 0.1, { type: 'square', vol: 0.1, slide: -220, delay })); }
   talk() { for (let i = 0; i < 6; i++) this.tone(220 + Math.random() * 180, 0.07, { type: 'square', vol: 0.05, delay: i * 0.065 }); }
   fanfare() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.45, { type: 'triangle', vol: 0.22, delay: i * 0.13 })); }
 
