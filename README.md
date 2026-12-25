@@ -1,256 +1,231 @@
-# 🌌 ADVENTURE QUEST
+# 🎮 Adventure Quest – 3D Open-World Adventure Game
 
-### YOUR WORLD. YOUR STORY. YOUR ADVENTURE.
+**Explore. Discover. Drive. Survive. Create Your Own Adventure.**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/GENRE-OPEN_WORLD_ADVENTURE-6C5CE7?style=for-the-badge](https://img.shields.io/badge/GENRE-OPEN_WORLD_ADVENTURE-6C5CE7?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/EXPERIENCE-3D_EXPLORATION-0984E3?style=for-the-badge](https://img.shields.io/badge/EXPERIENCE-3D_EXPLORATION-0984E3?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/PLATFORM-DESKTOP_BROWSER-00B894?style=for-the-badge](https://img.shields.io/badge/PLATFORM-DESKTOP_BROWSER-00B894?style=for-the-badge)" /> \</p>
+Adventure Quest is a third-person 3D open-world adventure game built for desktop browsers. Explore a living virtual world, complete missions, drive vehicles, interact with characters, collect rewards and discover hidden locations.
 
-\<p align="center">   \<b>🌍 A WORLD WITHOUT BOUNDARIES. A JOURNEY WITHOUT LIMITS.\</b> \</p>
+🌐 **Live Demo:** https://adventure-quest-zdea.onrender.com
 
-Imagine waking up in a peaceful village, taking a bicycle through the countryside, discovering a mysterious cave, sailing towards a hidden island and returning home with a puppy waiting for you.
+## 🌍 Game Overview
 
-**Adventure Quest** brings that experience into a 3D browser-based open world.
+Enter a world filled with villages, cities, forests, caves, beaches and mysterious locations. Choose your character, explore freely, complete exciting missions and experience different activities throughout your journey.
 
-Explore freely. Meet characters. Discover secrets. Complete challenges. Drive across different environments. Survive, collect, create and make your own memories.
+## ✨ Features
 
-\<p align="center">
-&#x20; \<a href="[https://adventure-quest-zdea.onrender.com](https://adventure-quest-zdea.onrender.com)">\<b>🎮 PLAY ADVENTURE QUEST\</b>\</a>
-&#x20; \&nbsp; • \&nbsp;
-&#x20; \<a href="[https://github.com/krgowsalya1406-gif/adventure-quest](https://github.com/krgowsalya1406-gif/adventure-quest)">\<b>💻 VIEW SOURCE CODE\</b>\</a>
-\</p>
+### 🧑 Character Selection
+Choose from four unique characters:
 
----
+- **Ari:** 10% faster movement.
+- **Bren:** Increased health.
+- **Selin:** 15% more experience points.
+- **Toru:** Increased stamina.
 
-## 🎬 THE WORLD OF ADVENTURE QUEST
+### 🗺️ Open World Exploration
 
-**Not every adventure needs a destination. Sometimes, the journey itself is the destination.**
+Explore 10 unique environments and locations:
 
-Adventure Quest combines open-world exploration, mission-based gameplay, vehicle travel, survival mechanics and everyday activities in one interactive 3D experience.
+- Willowbrook Village
+- City
+- Farm
+- Forest
+- Jungle Temple
+- Cave
+- Waterfall
+- Beach
+- Secret Island
+- Additional hidden exploration areas
 
-There is no need to follow only one path. Explore the world at your own pace and discover what it has to offer.
+### 🎯 Missions and Challenges
 
-## 🌎 EXPLORE A LIVING WORLD
+- 8 Main Story Missions
+- 6 Side Missions
+- Exploration challenges
+- Character interactions
+- Hidden discoveries
+- Rewards and experience points
 
-Every location has a different atmosphere and exploration experience.
+### 🚗 Vehicles
 
-| Destination            | Experience                              |
-| ---------------------- | --------------------------------------- |
-| 🏡 Willowbrook Village | Your starting point and home base       |
-| 🌆 City                | Explore the urban environment           |
-| 🌾 Farm                | Experience countryside surroundings     |
-| 🌲 Forest              | Discover nature and hidden paths        |
-| 🛕 Jungle Temple       | Explore mysterious ancient surroundings |
-| 🕳️ Cave               | Venture into unexplored spaces          |
-| 💧 Waterfall           | Discover scenic locations               |
-| 🏖️ Beach              | Explore the coastline                   |
-| 🏝️ Secret Island      | Find a hidden destination               |
+Drive and explore using six different vehicles:
 
-## 🧑‍🚀 FOUR CHARACTERS. FOUR PLAYSTYLES.
+- Bicycle
+- Roadster
+- Motorcycle
+- Tractor
+- Boat
+- Sports Car
 
-Choose the character that matches your adventure.
+### ❤️ Survival System
 
-| Character | Ability      | Playstyle             |
-| --------- | ------------ | --------------------- |
-| ⚡ Ari     | 10% faster   | Speed and exploration |
-| ❤️ Bren   | More health  | Tougher adventures    |
-| ⭐ Selin   | 15% more XP  | Faster progression    |
-| 💪 Toru   | More stamina | Extended activities   |
+Manage your character's:
 
-## 🚗 YOUR JOURNEY, YOUR RIDE
+- Health
+- Stamina
+- Food
+- Water
 
-Why walk when you can explore in style?
+Make sure to eat and drink regularly to stay alive.
 
-\<details> \<summary>\<b>🚘 Discover the available vehicles\</b>\</summary>
+### 🎒 Additional Activities
 
-- 🚲 Bicycle – Enjoy peaceful village rides.
-- 🏎️ Roadster – Travel around in style.
-- 🏍️ Motorcycle – Experience two-wheel exploration.
-- 🚜 Tractor – Explore the countryside.
-- 🚤 Boat – Travel across the water.
-- 🏁 Sports Car – Enjoy high-speed driving.
+- Fishing
+- Crafting
+- Shopping
+- Outfit customization
+- Pet adoption
+- Collecting rewards
+- Fast travel
+- Photography
 
-\</details>
+### 🐶 Meet Biscuit!
 
-## 🧩 GAMEPLAY EXPERIENCES
+Discover and adopt Biscuit, your adorable puppy companion who accompanies you on your adventure.
 
-### 🎯 Missions & Exploration
+### 🎄 Seasonal Events
 
-- 8 main story missions.
-- 6 side missions.
-- NPC conversations and interactions.
-- Hidden discoveries and exploration challenges.
-- Earn coins and experience points.
+Celebrate special occasions with limited-time events, decorations, gifts and environmental changes.
 
-### 🎣 Everyday Activities
+The Christmas event runs from December 20 to January 6.
 
-- Fishing.
-- Crafting.
-- Shopping.
-- Outfit customization.
-- Pet adoption.
-- Photography.
-- Fast travel.
+## 🎮 Game Controls
 
-### 🐶 YOUR LITTLE COMPANION
+| Key | Action |
+|---|---|
+| W / A / S / D | Move or drive |
+| Arrow Keys | Movement |
+| Mouse / Scroll | Camera / Zoom |
+| Shift | Sprint |
+| Space | Jump / Brake |
+| C | Crouch |
+| X | Walk |
+| E | Interact |
+| F | Enter / Exit vehicle |
+| Left Click | Use tool / Punch |
+| M | Open Map |
+| I | Inventory / Crafting |
+| J | Missions |
+| V | Change Camera View |
+| T | Torch |
+| H | Vehicle Horn |
+| O | Save Picture |
+| Esc / P | Pause |
 
-Meet **Biscuit**, your adorable puppy!
+## 🚀 How to Play
 
-Discover the joy of adopting a companion and making your virtual adventure more memorable.
+1. Open Adventure Quest in your desktop browser.
+2. Select your preferred character.
+3. Start exploring Willowbrook Village.
+4. Talk to characters using the **E** key.
+5. Press **J** to view missions and objectives.
+6. Complete missions to earn coins and XP.
+7. Explore locations and unlock new vehicles.
+8. Manage food, water, stamina and health.
+9. Use **M** to open the map and fast travel to discovered locations.
+10. Discover hidden areas, complete challenges and enjoy your adventure!
 
-### ❤️ SURVIVAL & RESOURCE MANAGEMENT
+**Important:** If your character is defeated, you return to the village and lose 10% of your coins.
 
-Your adventure is also about taking care of yourself.
+## 🛠️ Technology Stack
 
-Monitor four important attributes:
+- **3D Engine:** Three.js
+- **Build Tool:** Vite
+- **Frontend:** HTML, CSS and JavaScript
+- **Deployment:** Render
 
-- Health – Your ability to survive.
-- Stamina – Your energy for activities.
-- Hunger – Remember to eat.
-- Thirst – Stay hydrated.
+## 💻 Run Locally
 
-Ignore your needs for too long, and your health can suffer.
-
-## 🎄 SEASONAL WORLD EVENTS
-
-The world becomes more festive during the Christmas event.
-
-- ❄️ Snowy environmental effects.
-- 🎄 Christmas tree in Willowbrook.
-- 🎁 A special present to discover and open.
-- 📅 Event period: December 20 – January 6.
-
-## 🗺️ YOUR ADVENTURE PROGRESSION
-
-\<details> \<summary>\<b>Chapter 01 – A New Beginning\</b>\</summary>
-
-Start in Willowbrook Village, choose your character and meet the people who introduce you to the world.
-
-\</details>
-
-\<details> \<summary>\<b>Chapter 02 – Beyond the Village\</b>\</summary>
-
-Explore new environments, discover destinations and unlock opportunities.
-
-\</details>
-
-\<details> \<summary>\<b>Chapter 03 – Challenges & Discoveries\</b>\</summary>
-
-Complete missions, earn rewards and discover hidden locations.
-
-\</details>
-
-\<details> \<summary>\<b>Chapter 04 – Build Your Own Journey\</b>\</summary>
-
-Enjoy activities, vehicles, crafting, shopping and companionship.
-
-\</details>
-
-## 🎮 COMPLETE CONTROL GUIDE
-
-| Key           | Function                             |
-| ------------- | ------------------------------------ |
-| W / A / S / D | Character movement / driving         |
-| Arrow Keys    | Movement                             |
-| Mouse         | Camera control                       |
-| Mouse Wheel   | Zoom                                 |
-| Shift         | Sprint                               |
-| Space         | Jump / Brake                         |
-| C             | Crouch                               |
-| X             | Walk                                 |
-| E             | Interact with objects and characters |
-| F             | Enter / Exit vehicles                |
-| Left Click    | Use tool / Punch                     |
-| M             | World Map                            |
-| I             | Inventory / Crafting                 |
-| J             | Mission Journal                      |
-| V             | Change Camera View                   |
-| T             | Torch                                |
-| H             | Vehicle Horn                         |
-| O             | Save Picture                         |
-| Esc / P       | Pause Game                           |
-
-## 🚀 GET STARTED
-
-### Play Online
-
-No local installation is required to try the deployed browser version.
-
-[**Launch Adventure Quest →**](https://adventure-quest-zdea.onrender.com)
-
-### Run on Your Computer
-
-**Requirements**
+### Prerequisites
 
 - Node.js 20.19 or newer
 - npm
 - Git
 
-**Installation**
+### Installation
 
 ```bash
 git clone https://github.com/krgowsalya1406-gif/adventure-quest.git
+```
 
+```bash
 cd adventure-quest
+```
 
+```bash
 npm install
+```
 
+### Start Development Server
+
+```bash
 npm run dev
 ```
 
-Open the local address displayed in your terminal, usually `http://localhost:5173`.
+Open the local URL displayed in your terminal, usually:
 
-## 🛠️ UNDER THE HOOD
+```text
+http://localhost:5173
+```
 
-| Technology | Purpose                              |
-| ---------- | ------------------------------------ |
-| Three.js   | 3D rendering and world experience    |
-| JavaScript | Gameplay logic                       |
-| HTML5      | Game structure                       |
-| CSS3       | Interface and styling                |
-| Vite       | Development server and build tooling |
-| Render     | Cloud deployment                     |
+## 📁 Project Structure
 
-## 🔮 THE WORLD IS STILL EVOLVING
+```text
+adventure-quest/
+│
+├── public/
+│   └── assets/
+│
+├── src/
+│   ├── game/
+│   ├── scenes/
+│   ├── characters/
+│   ├── vehicles/
+│   ├── missions/
+│   └── systems/
+│
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
 
-The next chapter could bring even more possibilities:
+*The structure above is illustrative; refer to the repository for the exact folders.*
 
-- 🌦️ Dynamic weather and realistic environmental effects.
-- 🌅 Day and night transitions.
-- 🏠 Houses, property ownership and interior exploration.
-- 💼 Jobs, businesses and virtual economy.
-- 🤖 Smarter NPCs with deeper interactions.
-- 🏙️ Larger cities and additional locations.
-- 🎭 Advanced character customization.
-- 👥 Multiplayer exploration.
-- ☁️ Cloud-based player profiles and save synchronization.
-- 📱 Improved mobile controls.
+## 🚀 Deployment
 
-*These are future enhancement ideas, not current game features.*
+Adventure Quest is deployed on Render.
 
-## ⚠️ KNOW BEFORE YOU PLAY
+**Play Now:** https://adventure-quest-zdea.onrender.com
 
-- Primarily designed for desktop browsers.
+## 🔮 Future Enhancements
+
+- Realistic 3D graphics and environmental effects.
+- More cities and explorable locations.
+- Intelligent NPC interactions.
+- Advanced character customization.
+- Jobs and virtual economy.
+- House ownership and property management.
+- Dynamic weather and day/night cycles.
+- Multiplayer exploration.
+- Cloud-based player accounts and progress saving.
+- Enhanced mobile touch controls.
+
+## ⚠️ Current Limitations
+
+- Designed primarily for desktop browsers.
 - Mobile touch controls are basic and not fully tested.
 - Player progress is stored locally in the browser.
-- The game uses a stylized low-poly visual approach.
-- Defeat returns the player to the village and removes 10% of their coins.
+- Graphics use a stylized low-poly visual approach.
 
-## 👩‍💻 CREATED BY
+## 👩‍💻 Developer
 
 **Gowsalya K R**
 
 B.E. Computer Science and Engineering Student
 
-- GitHub: [@krgowsalya1406-gif](https://github.com/krgowsalya1406-gif)
-- Project: [Adventure Quest](https://github.com/krgowsalya1406-gif/adventure-quest)
+GitHub: [@krgowsalya1406-gif](https://github.com/krgowsalya1406-gif)
 
 ---
 
-\<p align="center">
-&#x20; \<b>🌌 THE MAP IS YOURS TO EXPLORE.\</b>
-&#x20; \<br/>\<br/>
-&#x20; \<b>THE STORIES ARE YOURS TO CREATE.\</b>
-&#x20; \<br/>\<br/>
-&#x20; \<b>WELCOME TO ADVENTURE QUEST.\</b>
-&#x20; \<br/>\<br/>
-&#x20; ⭐ If you enjoy the game, support the project with a GitHub star!
-\</p>
+⭐ If you enjoy Adventure Quest, consider giving this repository a star!
+
+**Adventure Quest – Your World. Your Rules. Your Adventure.** 🎮
