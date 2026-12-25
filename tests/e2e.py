@@ -252,6 +252,37 @@ with sync_playwright() as p:
     check('Restart erases progress', ev("__game.state.level===1 && __game.state.missions.m1.status==='active' && !__game.state.unlocked.cave"))
     check('Restart returns Pip to the forest', ev("__game.npcs.get('pip').pos.x < -250"))
 
+    # ---- puppy
+    tp(5, 56.5); tap('KeyE', 0.3); check('E adopts the puppy', ev('!!__game.state.dog'))
+    tp(30, 75); step(4)
+    check('puppy follows', ev('__game.dog.g.position.distanceTo(__game.player.pos) < 4'))
+    shot('puppy')
+
+    # ---- fishing and selling
+    z = ev("(()=>{const t=__game.terrain;for(let z=342;z<440;z+=0.5){if(t.water(16,z+4)-t.height(16,z+4)>0.3 && t.water(16,z)-t.height(16,z)<0.5) return z}return null})()")
+    check('found a fishing spot on the beach', z is not None)
+    tp(16, z, yaw=0); ev("__game.state.inv.rod=1; __game.state.equipped='rod'; __game.input.mouse.click=true"); step(0.3)
+    check('left click casts the line', ev('!!__game.fishing.line'))
+    ev('__game.fishing.line.wait=0'); step(0.1); shot('fishing')
+    ev('__game.input.mouse.click=true'); step(0.1)
+    check('reeling in on a bite catches a fish', ev('__game.state.fishCaught===1'))
+    c = ev('__game.state.coins'); ev("__game.openModal(()=>__game.menus.shop('Old Koa', ['rod']))"); page.click('#sell')
+    check('Old Koa buys the fish', ev('__game.state.coins') > c); page.click('#done')
+
+    # ---- fast travel
+    tap('KeyM'); shot('travel'); page.click('[data-go=village]'); step(0.3)
+    check('fast travel returns to the village', abs(pos()[0] + 4) < 2 and abs(pos()[2] - 56) < 2, pos())
+
+    # ---- snapshot
+    with page.expect_download() as dl:
+        tap('KeyO')
+    check('O saves a picture', dl.value.suggested_filename.endswith('.png'))
+
+    # ---- Christmas (only in season)
+    if ev('__game.christmas.year !== null'):
+        tp(11, 51.8); c = ev('__game.state.coins'); tap('KeyE', 0.3); shot('christmas')
+        check('present gives 100 coins', ev('__game.state.coins') == c + 100)
+
     check('no console errors or failed requests', not errors, errors[:5])
 
     # ---- fallback characters when the model files cannot be loaded
