@@ -132,39 +132,8 @@ The Christmas event runs from December 20 to January 6.
 - **Frontend:** HTML, CSS and JavaScript
 - **Deployment:** Render
 
-## 💻 Run Locally
 
-### Prerequisites
 
-- Node.js 20.19 or newer
-- npm
-- Git
-
-### Installation
-
-```bash
-git clone https://github.com/krgowsalya1406-gif/adventure-quest.git
-```
-
-```bash
-cd adventure-quest
-```
-
-```bash
-npm install
-```
-
-### Start Development Server
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed in your terminal, usually:
-
-```text
-http://localhost:5173
-```
 
 ## 📁 Project Structure
 
@@ -209,12 +178,6 @@ Adventure Quest is deployed on Render.
 - Cloud-based player accounts and progress saving.
 - Enhanced mobile touch controls.
 
-## ⚠️ Current Limitations
-
-- Designed primarily for desktop browsers.
-- Mobile touch controls are basic and not fully tested.
-- Player progress is stored locally in the browser.
-- Graphics use a stylized low-poly visual approach.
 
 ## 👩‍💻 Developer
 
