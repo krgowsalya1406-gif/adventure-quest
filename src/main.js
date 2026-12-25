@@ -1,7 +1,7 @@
 // Entry point: creates the renderer and every system, then runs the game loop.
 import * as THREE from 'three';
 import './ui/style.css';
-import { PLACES } from './data.js';
+import { PLACES, TRAVEL } from './data.js';
 import { Events, dist2d } from './util.js';
 import { Input } from './core/input.js';
 import { Audio } from './core/audio.js';
@@ -223,6 +223,24 @@ class Game {
     if (this.player.vehicle) { this.player.vehicle.speed = 0; this.vehicles.exit(); }
     this.player.place(-4, null, 56, Math.PI);
     this.rig.snap(Math.PI);
+  }
+
+  /** Why fast travel is unavailable right now, or '' if it is allowed. */
+  travelBlock() {
+    if (this.player.vehicle) return 'Get out of your vehicle to fast travel';
+    if (this.missions.race) return 'Finish the race before fast travelling';
+    if (this.npcs.list.some((n) => n.follow)) return 'You cannot fast travel while leading someone home';
+    return '';
+  }
+  travel(id) {
+    if (!this.state.discovered[id] || this.travelBlock()) return;
+    const [x, z] = TRAVEL[id];
+    this.resume();
+    this.player.place(x, null, z, this.player.yaw);
+    this.rig.snap(this.player.yaw);
+    this.hud.fade();
+    this.ui.banner(PLACES[id].name, 'Fast travel');
+    this.save();
   }
 
   save() {

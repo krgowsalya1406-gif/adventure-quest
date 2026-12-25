@@ -20,6 +20,12 @@ export const PLACES = {
   isle:      { name: 'The Secret Isle', x: -40, z: 548, r: 45 },
 };
 
+// Where fast travel sets you down in each place (open, dry ground).
+export const TRAVEL = {
+  village: [-4, 56], city: [320, 24], farm: [-104, 156], forest: [-265, -30], jungle: [-300, 265], temple: [-320, 303],
+  ruins: [-398, -236], cave: [-60, -350], falls: [110, -306], eagle: [-205, -300], bridge: [105, 36], beach: [16, 395], isle: [-40, 546],
+};
+
 // Landmarks counted by the "Discover landmarks" side mission.
 export const LANDMARKS = ['city', 'farm', 'forest', 'temple', 'ruins', 'falls', 'eagle', 'beach'];
 

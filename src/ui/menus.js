@@ -147,9 +147,13 @@ export class Menus {
   }
 
   map() {
-    this.open('map', `<div class="window full">${this.header('World Map', 'map')}<canvas id="bigmap"></canvas>
+    const g = this.game, block = g.travelBlock();
+    const spots = Object.keys(PLACES).filter((id) => g.state.discovered[id]);
+    this.open('map', `<div class="window full">${this.header('World Map', 'map')}
+      <div class="filters travel"><b>${block || 'Fast travel:'}</b>${block ? '' : spots.map((id) => `<button data-go="${id}">${PLACES[id].name}</button>`).join('')}</div><canvas id="bigmap"></canvas>
       <footer><span><i style="background:#fff"></i>You</span><span><i style="background:#ffb000"></i>Main mission</span><span><i style="background:#4dabf7"></i>Side mission</span><span><i style="background:#6ee7ff"></i>People</span><span><i style="background:#ffd23f"></i>Coins</span><span><i style="background:#d78bff"></i>Items</span><span><i style="background:#ff9f1c"></i>Chests</span><span><i style="background:#7dff8a"></i>Vehicles</span><span>Dark = unexplored · Click: waypoint · Drag: pan · Wheel: zoom</span></footer></div>`, 'modal');
     this.wireHeader();
+    this.root.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => g.travel(b.dataset.go); });
     this.game.map.open(this.root.querySelector('#bigmap'));
   }
 

@@ -31,6 +31,8 @@ When the bobber dips, left click again.
 
 **Puppy:** press E beside the puppy near the village well to adopt Biscuit. He follows you and barks when a wolf is near.
 
+**Fast travel:** open the map (M) and click any place you have already discovered.
+
 Walk into a ladder holding W to climb it.
 
 ## What is in the world
