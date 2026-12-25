@@ -24,6 +24,7 @@ import { Progression } from './systems/progression.js';
 import { Missions } from './systems/missions.js';
 import { Fishing } from './systems/fishing.js';
 import { Dog } from './entities/dog.js';
+import { Christmas } from './world/christmas.js';
 import { GameMap } from './ui/map.js';
 import { HUD } from './ui/hud.js';
 import { Menus } from './ui/menus.js';
@@ -95,6 +96,7 @@ class Game {
     this.missions = new Missions(this);
     this.fishing = new Fishing(this);
     this.dog = new Dog(this);
+    this.christmas = new Christmas(this);
     await progress(0.92, 'Drawing the map…');
     this.map = new GameMap(this);
     this.hud = new HUD(this);
@@ -308,6 +310,7 @@ class Game {
     const item = this.pickups.nearest(p);
     if (item) return { text: 'Pick up', run: () => { player.model.act('PickUp', 0.7); this.pickups.take(item); this.save(); } };
     if (this.dog.near(p)) return { text: 'Adopt the puppy', run: () => this.dog.adopt() };
+    if (this.christmas.near(p)) return { text: 'Open your Christmas present', run: () => this.christmas.open() };
     const stone = this.structures.temple.stones.find((s) => dist2d(p.x, p.z, s.x, s.z) < 2.1);
     if (stone) return { text: `Touch the ${stone.name} stone`, run: () => { player.model.act('Interact', 0.6); this.missions.touchStone(stone); } };
     if (!state.unlocked.ruins && dist2d(p.x, p.z, -398, -243) < 3.5) {
@@ -462,6 +465,7 @@ class Game {
   /** Animated scenery shared by every mode. */
   animateWorld(dt, focus) {
     this.env.update(this.mode === 'play' ? dt : 0, focus, this.rig.camera, this.structures);
+    this.christmas.update(dt);
     this.structures.windmill.rotation.z += dt * 0.6;
     this.structures.falls.offset.y += dt * 1.4;
     this.terrain.waterTex.offset.x += dt * 0.012; this.terrain.waterTex.offset.y += dt * 0.02;

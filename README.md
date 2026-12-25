@@ -34,6 +34,8 @@ When the bobber dips, left click again. Old Koa buys your catch.
 
 **Fast travel:** open the map (M) and click any place you have already discovered.
 
+**Christmas:** from 20 December to 6 January there is a tree in Willowbrook with snow and a present to open.
+
 Walk into a ladder holding W to climb it.
 
 ## What is in the world
