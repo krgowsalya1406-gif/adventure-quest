@@ -1,5 +1,5 @@
 // Title, character select, settings, pause, inventory, journal, shop, garage and map screens.
-import { ITEMS, RECIPES, CHARACTERS, MISSIONS, VEHICLES, OUTFITS, ACHIEVEMENTS, PLACES, JOBS, BUSINESSES } from '../data.js';
+import { ITEMS, RECIPES, CHARACTERS, MISSIONS, VEHICLES, OUTFITS, ACHIEVEMENTS, PLACES } from '../data.js';
 import { saveSettings, loadGame } from '../core/save.js';
 import { el } from './hud.js';
 
@@ -144,37 +144,6 @@ export class Menus {
       <aside><h3>Achievements</h3>${Object.entries(ACHIEVEMENTS).map(([k, [t, d]]) => `<div class="badge ${s.achievements[k] ? 'on' : ''}">🏅 <b>${t}</b><small>${d}</small></div>`).join('')}</aside></div></div>`, 'modal');
     this.wireHeader();
     this.root.querySelectorAll('[data-track]').forEach((b) => { b.onclick = () => { s.tracked = b.dataset.track; g.map.waypoint = null; this.journal(); }; });
-  }
-
-  /** The in-game smartphone. */
-  phone(app = 'home', note = '') {
-    const g = this.game, s = g.state, eco = g.economy, e = eco.data;
-    const apps = [['bank', '🏦', 'Bank'], ['jobs', '💼', 'Jobs'], ['business', '🏪', 'Business'], ['messages', '✉️', `Messages${e.unread ? ` (${e.unread})` : ''}`], ['contacts', '👥', 'Contacts'], ['gps', '🗺️', 'Map & GPS']];
-    const row = (title, sub, button) => `<div class="line"><b>${title}<small>${sub}</small></b>${button}</div>`;
-    const amounts = (kind, have) => [50, 200, 'all'].map((n) => `<button data-${kind}="${n}" ${have > 0 ? '' : 'disabled'}>${n === 'all' ? 'All' : n}</button>`).join('');
-    let body = '';
-    if (app === 'home') body = `<div class="grid">${apps.map(([id, icon, label]) => `<button class="item" data-app="${id}"><i>${icon}</i><b>${label}</b></button>`).join('')}</div>`;
-    if (app === 'bank') body = `<p>Balance: <b>🪙 ${e.bank}</b><br>In your pocket: 🪙 ${s.coins}</p>
-      <h3>Deposit</h3><div class="filters">${amounts('dep', s.coins)}</div><h3>Withdraw</h3><div class="filters">${amounts('wd', e.bank)}</div>
-      <p><small>Savings earn 2% each game day, up to 50 coins.</small></p>`;
-    if (app === 'jobs') body = Object.entries(JOBS).map(([id, j]) => row(`${j.name} · 🪙 ${j.pay}`, j.task,
-      e.shift?.id === id ? `<button data-quit="${id}">Quit shift</button>` : `<button data-work="${id}" ${eco.canWork(id) ? '' : 'disabled'}>${e.worked[id] === e.day ? 'Done today' : 'Start'}</button>`)).join('');
-    if (app === 'business') body = `<p>Bank balance: 🪙 ${e.bank}</p>` + Object.entries(BUSINESSES).map(([id, b]) => row(`${b.name} · 🪙 ${b.price}`, `Earns ${b.income} coins a day`,
-      `<button data-buy="${id}" ${!eco.owns(id) && e.bank >= b.price ? '' : 'disabled'}>${eco.owns(id) ? 'Owned' : 'Buy'}</button>`)).join('');
-    if (app === 'messages') { e.unread = 0; body = e.inbox.map((m) => row(m.from, `Day ${m.day}: ${m.text}`, '')).join('') || '<p>No messages yet.</p>'; }
-    if (app === 'contacts') body = g.npcs.list.filter((n) => ['Mission giver', 'Shopkeeper', 'Racer', 'Fisherman', 'City clerk'].includes(n.def.role))
-      .map((n) => row(n.def.name, n.def.role, `<button data-gps="${n.id}">Set GPS</button>`)).join('');
-    this.open('phone', `<div class="window small phone"><header><h2>📱 ${app === 'home' ? `Day ${e.day}` : apps.find((a) => a[0] === app)[2].replace(/ \(.*/, '')}</h2><button id="close">✕ Close</button></header>
-      <div class="scroll">${body}</div><p class="note">${note}</p>${app === 'home' ? '' : '<nav><button data-app="home">‹ Home</button></nav>'}</div>`, 'modal');
-    const each = (attr, fn) => this.root.querySelectorAll(`[data-${attr}]`).forEach((b) => { b.onclick = () => fn(b.getAttribute(`data-${attr}`)); });
-    this.root.querySelector('#close').onclick = () => g.resume();
-    each('app', (id) => (id === 'gps' ? this.map() : this.phone(id)));
-    each('dep', (n) => this.phone(app, `Deposited ${eco.deposit(n === 'all' ? s.coins : +n)} coins`));
-    each('wd', (n) => this.phone(app, `Withdrew ${eco.withdraw(n === 'all' ? e.bank : +n)} coins`));
-    each('work', (id) => { eco.startShift(id); g.map.waypoint = null; this.phone(app, 'Shift started. Follow the green marker.'); });
-    each('quit', () => { eco.quitShift(); this.phone(app, 'Shift cancelled'); });
-    each('buy', (id) => { eco.buy(id); this.phone(app); });
-    each('gps', (id) => { const n = g.npcs.get(id); g.map.waypoint = [n.pos.x, n.pos.z]; this.phone(app, `GPS set to ${n.def.name}`); });
   }
 
   map() {

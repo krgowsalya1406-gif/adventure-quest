@@ -24,7 +24,6 @@ Needs Node 20.19 or newer.
 | M / I / J | Map / inventory and crafting / mission journal |
 | V | Third or first person |
 | O | Save a picture of the view |
-| Q | Phone: bank, jobs, businesses, messages, contacts, map |
 | T / H | Torch / horn |
 | Esc or P | Pause |
 
