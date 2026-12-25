@@ -386,6 +386,20 @@ class Game {
     this.showTutorial();
   }
 
+  /** O: save the current view as a picture (the HUD is not part of the canvas). */
+  snapshot() {
+    this.renderer.render(this.scene, this.rig.camera);
+    this.canvas.toBlob((blob) => {
+      if (!blob) return this.ui.hint('Could not save the picture');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `adventure-quest-${Date.now()}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      this.ui.toast('📸 Picture saved to your downloads');
+    });
+  }
+
   /** Advance gameplay by dt seconds. */
   update(dt) {
     const { input, hud, player } = this;
@@ -402,6 +416,7 @@ class Game {
     if (input.hit('KeyI')) { if (this.tut) this.tut.seen.inventory = true; return this.openModal(() => this.menus.inventory()); }
     if (input.hit('KeyJ')) return this.openModal(() => this.menus.journal());
     if (input.hit('KeyV')) this.rig.toggle();
+    if (input.hit('KeyO')) this.snapshot();
 
     if (input.hit('KeyF') && !player.climb) {
       if (player.vehicle) this.vehicles.exit();

@@ -23,6 +23,7 @@ Needs Node 20.19 or newer.
 | Left click | Use the equipped tool, or punch |
 | M / I / J | Map / inventory and crafting / mission journal |
 | V | Third or first person |
+| O | Save a picture of the view |
 | T / H | Torch / horn |
 | Esc or P | Pause |
 
