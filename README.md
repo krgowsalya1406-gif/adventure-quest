@@ -28,7 +28,7 @@ Needs Node 20.19 or newer.
 | Esc or P | Pause |
 
 **Fishing:** buy a rod (20 coins) from Nila or Old Koa, equip it in the inventory, face water and left click.
-When the bobber dips, left click again.
+When the bobber dips, left click again. Old Koa buys your catch.
 
 **Puppy:** press E beside the puppy near the village well to adopt Biscuit. He follows you and barks when a wolf is near.
 

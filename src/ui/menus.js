@@ -159,15 +159,23 @@ export class Menus {
 
   shop(name, stock, note = '') {
     const g = this.game, s = g.state;
+    const fish = name === 'Old Koa' ? Object.keys(s.inv).filter((id) => ITEMS[id].sell) : [];
+    const worth = fish.reduce((sum, id) => sum + ITEMS[id].sell * s.inv[id], 0);
     this.open('shop', `<div class="window small"><h2>${name}'s shop</h2><p>🪙 ${s.coins} coins</p>
       <div class="grid">${stock.map((id) => `<button class="item" data-v="${id}" ${s.coins >= ITEMS[id].price ? '' : 'disabled'}><i>${ITEMS[id].icon}</i><b>${ITEMS[id].name}</b><span>🪙 ${ITEMS[id].price}</span><small>Owned ${g.inventory.count(id)}</small></button>`).join('')}</div>
-      <p class="note">${note}</p><nav><button id="done" class="primary">Done</button></nav></div>`, 'modal');
+      <p class="note">${note}</p><nav>${worth ? `<button id="sell">Sell all fish (🪙 ${worth})</button>` : ''}<button id="done" class="primary">Done</button></nav></div>`, 'modal');
     this.on('.item', (id) => {
       if (s.coins < ITEMS[id].price) return;
       s.coins -= ITEMS[id].price; g.inventory.add(id); g.audio.coin(); g.save();
       this.shop(name, stock, `Bought ${ITEMS[id].name}`);
     });
     this.root.querySelector('#done').onclick = () => g.resume();
+    const sell = this.root.querySelector('#sell');
+    if (sell) sell.onclick = () => {
+      fish.forEach((id) => g.inventory.remove(id, s.inv[id]));
+      g.progress.addCoins(worth); g.audio.coin(); g.save();
+      this.shop(name, stock, `Sold your fish for ${worth} coins`);
+    };
   }
 
   garage(note = '') {
