@@ -89,6 +89,9 @@ nav.col { flex-direction: column; }
 .window header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
 .tabs, .filters { display: flex; gap: 6px; flex-wrap: wrap; }
 .filters button { padding: 4px 10px; font-size: 12px; }
+.phone { border-radius: 30px; border-width: 3px; }
+.phone .scroll { max-height: 55vh; }
+.line small { display: block; font-weight: 400; opacity: .75; }
 .travel { align-items: center; font-size: 12px; margin-bottom: 8px; }
 .window label { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
 .cols { display: flex; gap: 20px; } .cols section { flex: 1.7; } .cols aside { flex: 1; }

@@ -28,7 +28,7 @@ export class HUD {
       <div id="banner" class="hidden"><h2></h2><p></p></div>
       <div id="dialog" class="panel hidden"><h4></h4><p></p><div class="choices"></div></div>
       <div id="hurt"></div><div id="fader"></div>
-      <div id="keys">WASD move · Shift sprint · Space jump · E interact · F vehicle · M map · I inventory · J journal · O photo · Esc pause</div>
+      <div id="keys">WASD move · Shift sprint · Space jump · E interact · F vehicle · M map · I inventory · J journal · O photo · Q phone · Esc pause</div>
     </div>`);
     document.getElementById('ui').appendChild(this.root);
     this.q = (s) => this.root.querySelector(s);

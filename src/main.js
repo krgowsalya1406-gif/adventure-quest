@@ -23,6 +23,7 @@ import { Survival } from './systems/survival.js';
 import { Progression } from './systems/progression.js';
 import { Missions } from './systems/missions.js';
 import { Fishing } from './systems/fishing.js';
+import { Economy } from './systems/economy.js';
 import { Dog } from './entities/dog.js';
 import { Christmas } from './world/christmas.js';
 import { GameMap } from './ui/map.js';
@@ -95,6 +96,7 @@ class Game {
     this.pickups = new Pickups(this);
     this.missions = new Missions(this);
     this.fishing = new Fishing(this);
+    this.economy = new Economy(this);
     this.dog = new Dog(this);
     this.christmas = new Christmas(this);
     await progress(0.92, 'Drawing the map…');
@@ -156,6 +158,7 @@ class Game {
     this.map.reset(s);
     this.missions.reset();
     this.fishing.stop();
+    this.economy.reset();
     this.dog.reset();
     this.env.time = s.time;
     this.env.setWeather('sunny', 90);
@@ -303,6 +306,7 @@ class Game {
   interaction() {
     const { player, state } = this, p = player.pos;
     if (player.vehicle || player.climb) return null;
+    if (this.economy.atSpot(p)) return { text: 'Do the job here', run: () => { player.model.act('Interact', 0.7); this.economy.work(); } };
     const npc = this.npcs.nearest(p);
     if (npc && !npc.follow) return { text: `Talk to ${npc.def.name}`, run: () => this.talk(npc) };
     const chest = this.pickups.nearestChest(p);
@@ -419,6 +423,7 @@ class Game {
     if (input.hit('KeyI')) { if (this.tut) this.tut.seen.inventory = true; return this.openModal(() => this.menus.inventory()); }
     if (input.hit('KeyJ')) return this.openModal(() => this.menus.journal());
     if (input.hit('KeyV')) this.rig.toggle();
+    if (input.hit('KeyQ')) return this.openModal(() => this.menus.phone());
     if (input.hit('KeyO')) this.snapshot();
 
     if (input.hit('KeyF') && !player.climb) {
@@ -442,6 +447,7 @@ class Game {
     this.missions.update(dt);
     this.survival.update(dt);
     this.fishing.update(dt);
+    this.economy.update();
     this.dog.update(dt);
     this.updateTutorial();
 
@@ -497,7 +503,7 @@ class Game {
       }
       this.npcs.update(dt);
       this.animateWorld(dt, this.previewing ? this.player.pos : new THREE.Vector3(Math.sin(t * 0.04) * 20, 5, 30));
-    } else if (this.input.hit('Escape') || (this.input.hit('KeyM') && this.menus.name === 'map') || (this.input.hit('KeyI') && this.menus.name === 'inventory') || (this.input.hit('KeyJ') && this.menus.name === 'journal')) {
+    } else if (this.input.hit('Escape') || (this.input.hit('KeyM') && this.menus.name === 'map') || (this.input.hit('KeyI') && this.menus.name === 'inventory') || (this.input.hit('KeyJ') && this.menus.name === 'journal') || (this.input.hit('KeyQ') && this.menus.name === 'phone')) {
       if (this.state && this.hud.root && !this.hud.root.classList.contains('hidden')) this.resume();
       else this.menus.title(), (this.mode = 'title');
     }

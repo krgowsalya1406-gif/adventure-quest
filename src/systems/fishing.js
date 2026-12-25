@@ -4,6 +4,7 @@ import { ITEMS } from '../data.js';
 import { dist2d } from '../util.js';
 
 const CAST = 4;          // metres ahead of the player
+const ANGLE = 0.5;       // radians to the side, so the character does not hide the bobber
 const WINDOW = 1.5;      // seconds to react to a bite
 // [item, share of catches]
 const FISH = [['sardine', 0.6], ['trout', 0.3], ['carp', 0.1]];
@@ -13,7 +14,7 @@ export class Fishing {
     this.game = game;
     this.line = null;    // { x, z, y, from, wait, bite, t }
 
-    this.bobber = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff3b30 }));
+    this.bobber = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff3b30 }));
     const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
     this.string = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffffff }));
     this.string.frustumCulled = false;
@@ -26,7 +27,7 @@ export class Fishing {
     if (this.line) return this.reel();
     const { player, terrain, ui, audio, survival } = this.game;
     const p = player.pos;
-    const x = p.x + Math.sin(player.yaw) * CAST, z = p.z + Math.cos(player.yaw) * CAST;
+    const x = p.x + Math.sin(player.yaw - ANGLE) * CAST, z = p.z + Math.cos(player.yaw - ANGLE) * CAST;
     const y = terrain.water(x, z);
     if (y < -100 || y - terrain.height(x, z) < 0.2) return ui.hint('Face the river or the sea to cast');
     player.model.act('1H_Melee_Attack_Chop', 0.55);

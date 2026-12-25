@@ -26,6 +26,19 @@ export const TRAVEL = {
   ruins: [-398, -236], cave: [-60, -350], falls: [110, -306], eagle: [-205, -300], bridge: [105, 36], beach: [16, 395], isle: [-40, 546],
 };
 
+// Paid shifts: visit each spot and press E. One shift of each job per game day.
+export const JOBS = {
+  courier: { name: 'Village Courier', boss: 'Courier Finn', pay: 60, task: 'Drop letters at the three green markers around the village.', spots: [[-4, 30], [9, -20], [30, 46]] },
+  farmhand: { name: 'Farm Hand', boss: 'Farmer Odo', pay: 80, task: 'Tend the three green markers on Sunny Acre Farm.', spots: [[-100, 146], [-108, 140], [-100, 134]] },
+  cleaner: { name: 'City Cleaner', boss: 'Ms. Ortega', pay: 120, task: 'Clean the three green markers in Port Sterling.', spots: [[300, -40], [320, -10], [340, -40]] },
+};
+
+export const BUSINESSES = {
+  stall: { name: 'Market Stall', price: 200, income: 30 },
+  farmstand: { name: 'Farm Stand', price: 450, income: 75 },
+  cafe: { name: 'City Café', price: 900, income: 160 },
+};
+
 // Landmarks counted by the "Discover landmarks" side mission.
 export const LANDMARKS = ['city', 'farm', 'forest', 'temple', 'ruins', 'falls', 'eagle', 'beach'];
 
@@ -219,6 +232,8 @@ export const ACHIEVEMENTS = {
   climb: ['Head for Heights', 'Climb a ladder or cliff'],
   craft: ['Handmade', 'Craft an item'],
   angler: ['Gone Fishing', 'Catch 10 fish'],
+  worker: ['First Payday', 'Finish a work shift'],
+  owner: ['In Business', 'Buy a business'],
   friend: ['Best Friend', 'Adopt the puppy in Willowbrook'],
   rich: ['Full Pockets', 'Hold 500 coins'],
   lvl5: ['Seasoned Adventurer', 'Reach level 5'],

@@ -283,6 +283,36 @@ with sync_playwright() as p:
         tp(11, 51.8); c = ev('__game.state.coins'); tap('KeyE', 0.3); shot('christmas')
         check('present gives 100 coins', ev('__game.state.coins') == c + 100)
 
+    # ---- phone, bank, jobs, business
+    tp(-10, 70); ev('__game.state.coins = 300'); tap('KeyQ'); check('Q opens the phone', ev("__game.menus.name==='phone'")); shot('phone')
+    page.click('[data-app=bank]'); page.click('[data-dep=all]')
+    check('deposit moves coins to the bank', ev('__game.state.coins===0 && __game.economy.data.bank===300'))
+    page.click('[data-wd="50"]'); check('withdraw returns coins', ev('__game.state.coins===50 && __game.economy.data.bank===250'))
+    page.click('nav [data-app=home]'); page.click('[data-app=business]'); page.click('[data-buy=stall]')
+    check('buys a business', ev("__game.economy.owns('stall') && __game.economy.data.bank===50"))
+    for job, pay in [('courier', 60), ('farmhand', 80), ('cleaner', 120)]:
+        if ev("__game.mode==='play'"): tap('KeyQ')
+        else: page.click('nav [data-app=home]')
+        page.click('[data-app=jobs]'); page.click(f'[data-work={job}]'); tap('KeyQ')
+        bank = ev('__game.economy.data.bank')
+        for i in range(3):
+            x, z = ev('__game.economy.spot'); tp(x, z); step(0.2)
+            if i == 0: shot(f'job-{job}')
+            check(f'{job}: spot {i + 1} is reachable', ev('__game.economy.atSpot(__game.player.pos)'), pos())
+            tap('KeyE', 0.8)
+        check(f'{job}: salary paid', ev('__game.economy.data.bank') == bank + pay, ev('__game.economy.data.bank'))
+    bank = ev('__game.economy.data.bank'); ev('__game.env.time = 23.99'); step(1)
+    check('a new day pays income and interest', ev('__game.economy.data.bank') == bank + 30 + min(50, bank * 2 // 100), ev('__game.economy.data.bank'))
+    tap('KeyQ'); page.click('[data-app=messages]'); shot('messages')
+    check('messages arrive', ev('__game.economy.data.inbox.length>=4'))
+    page.click('nav [data-app=home]'); page.click('[data-app=contacts]'); page.click('[data-gps=shop]')
+    check('GPS points at a contact', ev('!!__game.map.waypoint'))
+    page.click('#close'); tap('KeyQ'); tap('KeyQ'); check('Q closes the phone', ev("__game.mode==='play'"))
+    ev('__game.save()'); saved = ev('JSON.stringify(__game.state.eco)')
+    page.reload(); page.wait_for_function("window.__game && window.__game.mode==='title'", timeout=180000); ev('__game.freeze=true')
+    page.click('button[data-v=continue]'); step(0.1)
+    check('bank and businesses persist', ev('JSON.stringify(__game.state.eco)') == saved)
+
     check('no console errors or failed requests', not errors, errors[:5])
 
     # ---- fallback characters when the model files cannot be loaded

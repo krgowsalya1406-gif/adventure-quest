@@ -84,6 +84,7 @@ export class GameMap {
 
   get goal() {
     if (this.waypoint) return this.waypoint;
+    if (this.game.economy?.spot) return this.game.economy.spot;
     const id = this.game.state.tracked;
     return id ? this.game.missions.target(id) : null;
   }
