@@ -1,0 +1,31 @@
+name: Record demo video
+on:
+  push:
+    branches: [demo-video]
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci && npm run build && pip install playwright
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: |
+          npx vite preview --port 4173 &
+          npx --yes wait-on@8 http-get://localhost:4173
+          python demo/record.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demo/adventure-quest-demo.mp4
+          git commit -m "Add recorded demo video"
+          git push
