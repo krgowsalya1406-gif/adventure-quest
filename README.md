@@ -26,6 +26,9 @@ Needs Node 20.19 or newer.
 | T / H | Torch / horn |
 | Esc or P | Pause |
 
+**Fishing:** buy a rod (20 coins) from Nila or Old Koa, equip it in the inventory, face water and left click.
+When the bobber dips, left click again.
+
 Walk into a ladder holding W to climb it.
 
 ## What is in the world

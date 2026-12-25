@@ -22,6 +22,7 @@ import { Inventory } from './systems/inventory.js';
 import { Survival } from './systems/survival.js';
 import { Progression } from './systems/progression.js';
 import { Missions } from './systems/missions.js';
+import { Fishing } from './systems/fishing.js';
 import { GameMap } from './ui/map.js';
 import { HUD } from './ui/hud.js';
 import { Menus } from './ui/menus.js';
@@ -91,6 +92,7 @@ class Game {
     this.wildlife = new Wildlife(this);
     this.pickups = new Pickups(this);
     this.missions = new Missions(this);
+    this.fishing = new Fishing(this);
     await progress(0.92, 'Drawing the map…');
     this.map = new GameMap(this);
     this.hud = new HUD(this);
@@ -149,6 +151,7 @@ class Game {
     this.pickups.reset(s);
     this.map.reset(s);
     this.missions.reset();
+    this.fishing.stop();
     this.env.time = s.time;
     this.env.setWeather('sunny', 90);
     const [x, y, z] = s.pos;
@@ -310,8 +313,10 @@ class Game {
   /** Left click: swing the equipped tool (or a punch). */
   useTool() {
     const { player, state } = this;
-    if (player.vehicle || player.swimming || player.climb || player.model.lock > 0) return;
+    if (player.vehicle || player.swimming || player.climb) return;
     const tool = state.equipped;
+    if (tool === 'rod') return this.fishing.click();
+    if (player.model.lock > 0) return;
     player.model.act(tool ? '1H_Melee_Attack_Chop' : 'Unarmed_Melee_Attack_Punch_A', 0.55);
     this.audio.burst(900, 0.15, 0.25, 'bandpass');
     this.survival.spend(3);
@@ -396,6 +401,7 @@ class Game {
     this.pickups.update(dt);
     this.missions.update(dt);
     this.survival.update(dt);
+    this.fishing.update(dt);
     this.updateTutorial();
 
     const pos = player.vehicle?.group.position || player.pos;
